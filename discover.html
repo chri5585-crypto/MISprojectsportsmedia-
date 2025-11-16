@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover UMD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --text-color: #2c3e50;
+            --light-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --highlight-color: #3498db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--light-bg);
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        /* allow nav links to wrap on smaller screens so they remain usable */
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 80px auto 0;
+            padding: 2rem;
+        }
+
+        /* small utility: make content breathe on small screens */
+        @media (max-width: 900px) {
+            .nav-container { padding: 0 1rem; }
+            .container { padding: 1rem; margin-top: 70px; }
+            .discover-section { padding: 1.25rem; }
+            .discover-section h2 { font-size: 1.8em; }
+            .video-container { max-width: 100%; margin: 1.5rem auto; }
+            .umd-highlights { grid-template-columns: 1fr; gap: 1rem; }
+            .duluth-images { grid-template-columns: repeat(2, 1fr); }
+            .experience-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-container { padding: 0 0.75rem; }
+            .nav-links { gap: 0.75rem; justify-content: center; }
+            .nav-links a { padding: 8px 10px; font-size: 0.95rem; }
+            .container { padding: 0.75rem; margin-top: 64px; }
+            .discover-section { padding: 1rem; }
+            .discover-section h2 { font-size: 1.5em; }
+            .video-container { aspect-ratio: 16/9; }
+            .umd-highlights { grid-template-columns: 1fr; }
+            .duluth-images { grid-template-columns: 1fr; }
+            .duluth-image { height: 140px; }
+            .highlight-card, .experience-card { padding: 1rem; }
+        }
+
+        .discover-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .discover-section h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 2.2em;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .discover-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 2rem auto;
+            border-radius: 15px;
+            overflow: hidden;
+            /* Keep a consistent video box (16:9) so poster/video fills nicely */
+            aspect-ratio: 16/9;
+            background: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            display: block;
+            /* cover will crop the poster/video to fill the box without stretching */
+            object-fit: cover;
+        }
+
+        .umd-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-card {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .highlight-card h3 {
+            font-family: 'Lora', serif;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .duluth-section {
+            margin-top: 2rem;
+        }
+
+        .duluth-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .duluth-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .experience-section {
+            margin-top: 2rem;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .experience-card {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="hobbies.html">Hobbies</a>
+                <a href="discover.html">Discover UMD</a>
+                <a href="resume.html">Resume</a>
+                <a href="career.html">Career</a>
+                <a href="game.html">Game</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="discover-section">
+            <h2>Why I Chose UMD</h2>
+            <p>I chose the University of Minnesota Duluth because it just felt like the right fit for me. When I first visited campus, I loved the welcoming atmosphere and the beautiful location near Lake Superior. As a marketing major, I was drawn to how UMD combines creativity with hands-on learning, which makes what I’m studying feel exciting and real. I’ve met amazing professors and classmates who make learning fun and supportive, and I’ve already had opportunities to get involved in projects that connect to what I want to do in the future. Plus, Duluth itself has such a great mix of nature and local businesses that make it a really inspiring place to study marketing. Overall, UMD has helped me grow as a person and made me even more excited about my career path.</p>
+            
+            <div class="video-container">
+                <video width="100%" controls playsinline preload="metadata" poster="media/IMG_1457.JPG">
+                    <!-- UMD video provided by user -->
+                    <source src="media/umd.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="umd-highlights">
+                <div class="highlight-card">
+                    <h3>Academic Excellence</h3>
+                    <p>I was drawn to UMD because the marketing program really fits who I am and what I want to do. I love that the courses, like Digital marketing in sports, let me explore what my future carrer might look like. I also liked that UMD gives students real opportunities to work with local businesses and get hands-on experience early on. The smaller class sizes and supportive professors make it easy to connect and feel part of the community, which has made learning here even more meaningful to me.</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>Campus Life</h3>
+                    <p>My time at UMD has also been shaped by the welcoming campus community. One of my favorite experiences was the event where we built stuffed-animal Bulldogs. It was fun and hands-on, and it gave me the chance to meet my roommates and start building friendships right away. I’ve also enjoyed being part of the Letters of Love Club, where we write encouraging letters to people in need. Activities like these have helped me feel more connected to UMD and contribute to something meaningful.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="discover-section duluth-section">
+            <h2>Life in Duluth</h2>
+            <p></p>
+            
+            <div class="duluth-images">
+                <!-- Replace with actual images of Duluth -->
+                <img src="media/IMG_1743.JPG" class="duluth-image">
+                <img src="media/IMG_1457.JPG" class="duluth-image">
+                <img src="media/IMG_0285.jpeg" class="duluth-image">
+            </div>
+        </section>
+
+        <section class="discover-section experience-section">
+            <h2>Campus Highlights</h2>
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <h3>Favorite Spots</h3>
+                    <p>kirby student center 
+                     <p>Library </p>
+                     <p>labovitz school of business and Economics</p>
+                    </p>
+                </div>
+                <div class="experience-card">
+                    <h3>Student Life</h3>
+                    <p>200+ student organizations 
+                        <p>Events & Traditions </p>
+                        <p>sports clubs</p>
+                    </p>
+                </div>
+                <div class="experience-card">
+                    <h3>Academic Resources</h3>
+                    <p>Tutoring center 
+                        <p> career center
+                         <p>office hours </p>
+                         <p>Disability Resources</p>
+                </div>
+                <div class="experience-card">
+                    <h3>Community</h3>
+                    <p>Living Learning Community</p>
+                    <p>Multicultural & Identity Groups</p>
+                    <p>Greek life</p>
+                    <p>Community Work-Study Program</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to My Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.go                <div class="hobby-card">
+               
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --text-color: #2f475f;
+            --light-bg: #f8fafc;
+            --border-color: #10468d;
+            --highlight-color: #3498db;
+        }        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatingAnimation {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fcfeff;
+        }
+
+        .navbar {
+            background-color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(11, 83, 171, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .hero {
+            padding-top: 100px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #ffffff 100%);
+            background-image: url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="%23FFB6C1" fill-opacity="0.2"/></svg>');
+            animation: fadeIn 1s ease-out;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .profile-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .profile-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(17, 85, 233, 0.2);
+            border: 5px solid white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: floatingAnimation 6s ease-in-out infinite;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+        }
+
+        .welcome-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            position: relative;
+            line-height: 1.3;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .welcome-text .subtitle {
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 1.4em;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .button-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .button-outline:hover {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: transparent;
+        }        .welcome-text h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 3px;
+        }
+
+        .welcome-text p {
+            font-size: 1.1em;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .video-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 2rem auto;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(14, 79, 200, 0.15);
+            border: 5px solid white;
+            transition: transform 0.3s ease;
+        }
+
+        .video-container:hover {
+            transform: scale(1.01);
+        }
+
+        .hobbies-preview {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hobby-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(10, 45, 198, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hobby-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(9, 53, 185, 0.2);
+        }
+
+        .hobby-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .hobby-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.1);
+        }
+
+        .hobby-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .hobby-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            font-size: 1.4em;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(12, 47, 174, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(14, 18, 156, 0.3);
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+        }
+
+        .button:hover::before {
+            left: 100%;
+        }
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .nav-container { padding: 0 1rem; }
+            .container { padding: 1rem; }
+            .profile-section { grid-template-columns: 1fr; gap: 2rem; }
+            .welcome-text h1 { font-size: 2.2rem; }
+            .profile-image { max-width: 320px; margin: 0 auto; }
+            .video-container { max-width: 100%; margin: 1.5rem auto; }
+            .hobbies-preview { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-container { padding: 0 0.75rem; }
+            .nav-links { gap: 0.75rem; }
+            .welcome-text h1 { font-size: 1.8rem; }
+            .profile-section { gap: 1.5rem; }
+            .profile-image { max-width: 260px; }
+            .hobby-card img { height: 180px; }
+            .button { padding: 0.8rem 1.4rem; }
+            .video-container { aspect-ratio: 16/9; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="hobbies.html">Hobbies</a>
+                <a href="discover.html">Discover UMD</a>
+                <a href="resume.html">Resume</a>
+                <a href="career.html">Career</a>
+                <a href="game.html">Game</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="hero">
+        <div class="container">
+            <section class="profile-section">
+                <div class="welcome-text">
+                    <h1>Hi, I'm Josilyn Christiansen</h1>
+                    <!-- Contact Me Section -->
+<div class="contact-section">
+  <button onclick="window.location.href='mailto:Christiansenjosilyn@gmail.com'" class="contact-btn">
+    Contact Me
+  </button>
+
+  <p class="contact-text">
+    Thank you for visiting my site! Feel free to reach out anytime with questions or collaborations.
+  </p>
+</div>
+
+<!-- Style -->
+<style>
+  .contact-section {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .contact-btn {
+    display: block;              /* makes it take up the full line */
+    margin: 0 auto 20px auto;    /* centers the button + adds space below */
+    background-color: #a4cbf4;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .contact-btn:hover {
+    background-color: #9ac5f3;
+  }
+
+  .contact-text {
+    font-size: 16px;
+    color: #333;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+</style>
+                    <p class="subtitle">Marketing & Coaching Student at UMD</p>
+                    <p>As a 19-year-old student at the University of Minnesota Duluth, I'm passionate about exploring the dynamic fields of marketing and coaching. I'm on track to graduate in the spring of 2028, and I'm excited to share my journey with you.</p>
+                    <p>This portfolio showcases my academic path, personal interests, and professional aspirations. Here you'll find my hobbies, why UMD was the perfect choice for me, my resume, future career insights, and even an interactive game!</p>
+                    <div class="button-group">
+                        <a href="media/resume.pdf" class="button" download>View My Resume</a>
+                        <a href="career.html" class="button button-outline">Career Goals</a>
+                    </div>
+                </div>
+                <div class="profile-image-container">
+                    <img src="media/IMG_3697.JPG" alt="Professional Headshot" class="profile-image">
+                </div>
+            </section>
+
+            <section class="video-section">
+                <h2>Get to Know Me</h2>
+                <p class="video-intro">Watch my personal introduction and learn more about my passion for marketing and coaching.</p>
+                <div class="video-container">
+                    <video width="100%" controls poster="media/IMG_3697.JPG">
+                        <!-- Prefer MP4 for broad browser support, fall back to MOV -->
+                        <source src="media/intro.mp4" type="video/mp4">
+                        <source src="media/intro.mov" type="video/quicktime">
+                    </video>
+                </div>
+                <p class="video-caption">A glimpse into my journey at UMD and my aspirations in marketing and coaching.</p>
+            </section>
+
+            <section class="hobbies-preview">
+                <div class="hobby-card">
+                    <!-- replace src with your actual image path -->
+                    <img src="media/IMG_1344.JPG" alt="Hobby 1">
+                    <h3>Watching and Engaging in Sports</h3>
+                    <p>I have always loved watching sports, with basketball and hockey being my favorites. My athletic background includes Soccer, Basketball, Gymnastics, and Dance, giving me a deep appreciation for competitive sports and teamwork.</p>
+                    <a href="hobbies.html" class="button">Learn More</a>
+                </div>
+                <div class="hobby-card">
+                    <!-- Replace src with your actual image path -->
+                    <img src="media/IMG_6541.jpeg" alt="Hobby 2">
+                    <h3>Spending time with family and friends </h3>
+                    <p>My favorite hobby is spending time with family and friends.Spending time with my family and friends is my favorite hobby because it makes me feel happy and connected. I love laughing, sharing stories, and making memories with the people who mean the most to me. Those moments always remind me how lucky I am to have them in my life.</p>
+                    <a href="hobbies.html" class="button">Learn More</a>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

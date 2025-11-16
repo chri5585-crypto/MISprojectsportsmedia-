@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Interests</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --text-color: #2c3e50;
+            --light-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --highlight-color: #3498db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--light-bg);
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 80px auto 0;
+            padding: 2rem;
+        }
+
+        .career-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .company-card {
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: var(--light-bg);
+            border-radius: 10px;
+        }
+
+        .company-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-right: 1.5rem;
+        }
+
+        .company-info h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            font-size: 2em;
+            font-weight: 600;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .contact-info h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .skills-match {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2em;
+        }
+
+        .interest-explanation {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="hobbies.html">Hobbies</a>
+                <a href="discover.html">Discover UMD</a>
+                <a href="resume.html">Resume</a>
+                <a href="career.html">Career</a>
+                <a href="game.html">Game</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="career-section">
+            <h1>Career Interests</h1>
+            
+            <!-- Company 1 -->
+            <div class="company-card">
+                <div class="company-header">
+                    <img src="media/IMG_1379.jpeg" alt="Company 1 Logo" class="company-logo">
+                    <div class="company-info">
+                        <h2>Minnesota Lynx</h2>
+                        <p>social media marketer</p>
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>Website: https://lynx.wnba.com/ </p>
+                    <p>Location: Target center minniapolis MN</p>
+                    <p>HR Email: fansfirst@lynxbasketball.com.  </p>
+                </div>
+
+                <div class="interest-explanation">
+                    <h3 class="section-title">Why This Company?</h3>
+                    <p>I want to work for the Minnesota Lynx because I really love sports and the way the team connects with the community. I admire how the Lynx are successful on the court but also make a difference off the court by inspiring young athletes and promoting diversity. I think it would be awesome to be part of a team that values hard work, teamwork, and giving back, and I’d be excited to contribute and learn while helping the organization succeed.</p>
+                </div>
+
+                <div class="interest-explanation">
+                    <h3 class="section-title">Why This Position?</h3>
+                    <p>I want to help market the Minnesota Lynx on social media because I love connecting with people online and sharing things I’m passionate about. Social media is such a powerful way to reach fans, get them excited about games, and show what the team is doing in the community. I think it would be really fun and rewarding to help grow the team’s presence, engage with fans, and create content that shows why the Lynx are so special.</p>
+                </div>
+
+                <h3 class="section-title">Skills Match</h3>
+                <div class="skills-match">
+                    <div class="skill-item">
+                        <h4>Technical Skills</h4>
+                        <p>knowledge of all social media platforms 
+                            <p>content creation tools
+                                <p>schduling and managment skills
+                                    <p>photography and video skills</p>
+                                </p>
+                            </p>
+                        </p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Soft Skills</h4>
+                        <p>communication 
+                            <p>creativity
+                                <p>team work and collaborations
+                                    <p>attention to detail</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Experience</h4>
+                        <p>running personal social media
+                            <p>event promoting</p>
+                            <p>analytic research</p>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company 2 -->
+            <div class="company-card">
+                <div class="company-header">
+                    <img src="media/IMG_1380.jpg" alt="Company 2 Logo" class="company-logo">
+                    <div class="company-info">
+                        <h2>Minnesota Frost</h2>
+                        <p>social media marketer</p>
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>Website: https://www.thepwhl.com/en/teams/minnesota-frost </p>
+                    <p>Location: St Paul MN</p>
+                    <p>HR Email: minnesotamedia@thepwhl.com </p>
+                </div>
+
+                <div class="interest-explanation">
+                    <h3 class="section-title">Why This Company?</h3>
+                    <p>I want to work for the Minnesota Frost because I’m excited about being part of a team that brings energy and excitement to fans both on and off the ice. I admire how the Frost connect with their community and create a positive, fun experience for everyone involved. Working with the team would be a great opportunity to combine my love for sports, creativity, and teamwork while helping grow the organization’s presence and impact.</p>
+                </div>
+
+                <div class="interest-explanation">
+                    <h3 class="section-title">Why This Position?</h3>
+                    <p>This position aligns with my career goals because I want to build a career in sports marketing and digital media. Working as the Frost’s social media marketer would give me hands-on experience creating content, engaging fans, and managing campaigns—all skills that are essential for growing in the sports marketing field. It’s a chance to learn from a professional team while applying what I’ve studied in college and preparing for a future in marketing.</p>
+                </div>
+
+                <h3 class="section-title">Skills Match</h3>
+                <div class="skills-match">
+                    <div class="skill-item">
+                        <h4>Technical Skills</h4>
+                        <p>knowledge of all social media platforms</p>
+                            <p>content creation tools</p>
+                                <p>schduling nd managment skills<p>
+                                    <p>photography and video skills</p></p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Soft Skills</h4>
+                        <p>communication 
+                            <p>creativity
+                                <p>team work and collaborations
+                                    <p>attention to detail</p></p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Experience</h4>
+                        <p>running personal social media<p>
+                            <p>event promoting</p>
+                            <p>analytic research</p></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
